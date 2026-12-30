@@ -115,7 +115,8 @@ public class QonversionPlugin: CAPPlugin, CAPBridgedPlugin {
     qonversionSandwich?.checkEntitlements(getDefaultCompletion(call))
   }
 
-  @objc func remoteConfig(_ contextKey: String?, _ call: CAPPluginCall) {
+  @objc func remoteConfig(_ call: CAPPluginCall) {
+    let contextKey = call.getString("contextKey")
     qonversionSandwich?.remoteConfig(contextKey, getDefaultCompletion(call))
   }
 

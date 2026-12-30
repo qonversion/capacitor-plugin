@@ -10,6 +10,16 @@ class QonversionPluginTests: XCTestCase {
         XCTAssertFalse(plugin.pluginMethods.isEmpty)
     }
 
+    func testRemoteConfigMethodsRespondToCapacitorSelectors() throws {
+        let plugin = QonversionPlugin()
+
+        for name in ["remoteConfig", "remoteConfigList", "invalidateRemoteConfigsCache"] {
+            let method = try XCTUnwrap(plugin.pluginMethods.first { $0.name == name })
+            XCTAssertEqual(NSStringFromSelector(method.selector), name + ":")
+            XCTAssertTrue(plugin.responds(to: method.selector), "Missing Capacitor handler for \(name)")
+        }
+    }
+
     func testNoCodesPluginIsBridgedUnderItsJSName() {
         let plugin = NoCodesPlugin()
 
